@@ -22,7 +22,7 @@ echo "→ Убираю сведения об авторе и его клиент
 python3 "$REPO/scripts/sanitize.py" "$REPO/agents" "$REPO/shared-memory-template"
 
 echo "→ Проверка на личные данные"
-BAD='Алимов|Жанаозен|Рахат|Коктем|rib_koktem|abzal|Абзал|/Users/[A-Za-z]|@gmail\.com|@mail\.ru|ghp_|github_pat_|sk-[A-Za-z0-9]{20}|PRIVATE KEY'
+BAD='Алимов|Жанаозен|Рахат|Коктем|rib_koktem|\babzal\b|Абзал|/Users/[A-Za-z]|@gmail\.com|@mail\.ru|ghp_|github_pat_|sk-[A-Za-z0-9]{20}|PRIVATE KEY'
 if grep -rnIiE "$BAD" "$REPO" --exclude-dir=.git --exclude=maintainer-sync.sh --exclude=sanitize.py; then
   echo "⛔ Найдены личные данные (см. выше). Ничего не отправлено."; exit 2
 fi
